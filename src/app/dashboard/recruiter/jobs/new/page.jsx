@@ -11,7 +11,10 @@ import {
   ListBox,
   TextArea,
   Button,
+  toast,
 } from "@heroui/react";
+import { CreateJobs } from "@/lib/actions/jobs";
+import { redirect } from "next/navigation";
 
 export default function PostJobPage() {
   const [formData, setFormData] = useState({
@@ -51,13 +54,32 @@ const handleRemoteChange = (checked) => {
     setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+const companyId = "YOUR_COMPANY_ID";
 
-    console.log(formData);
+const handleSubmit = async(e) => {
+  e.preventDefault();
 
-    setSubmitted(true);
+  const payload = {
+    ...formData,
+    companyId,
+    status : "active",
+    isPubliclyVisible : true
   };
+
+  console.log("Job Post Data:", payload);
+
+  const res = await CreateJobs(payload)
+  if(res.insertedId){
+    toast.success("job posted successfully")
+    e.target.reset()
+    redirect('/dashboard/recruiter')
+  }
+
+
+ 
+};
+
+
 
   return (
     <div className="min-h-screen bg-[#0b0d12] px-4 py-10 text-white sm:px-6 lg:px-10">

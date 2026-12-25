@@ -191,7 +191,7 @@ export default function SignInPage() {
 
        
         <p className="mt-6 text-center text-sm text-zinc-500">
-          Don't have an account?{" "}
+          Dont have an account?{" "}
           <Link
             href="/auth/signup"
             className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
