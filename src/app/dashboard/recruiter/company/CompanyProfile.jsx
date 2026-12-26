@@ -52,9 +52,9 @@ const StatusBadge = ({ status }) => {
   );
 };
 
-const CompanyProfile = ({ recruiter }) => {
+const CompanyProfile = ({ recruiter , recruiterCompany}) => {
   console.log(recruiter);
-  const [company, setCompany] = useState(null);
+  const [company, setCompany] = useState(recruiterCompany);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(initialForm);
   const [logo, setLogo] = useState(null);
@@ -164,7 +164,7 @@ const payload = await createCompany(newCompanyData);
     }
   };
 
-  if (!company && !showForm) {
+  if (!company._id && !showForm) {
     return (
       <div className="p-6">
         <h1 className="text-2xl font-bold">My Company</h1>

@@ -2,11 +2,12 @@ import { getCompanyJobs } from "@/lib/api/jobs";
 import React from "react";
 import { Table } from "@heroui/react";
 import { Eye, Pencil, Trash2 } from "lucide-react";
+import { getLoggedInRecruiterCompany } from "@/lib/api/companies";
 
 const RecruiterJobs = async () => {
-  const companyId = "YOUR_COMPANY_ID";
+  const company = await getLoggedInRecruiterCompany()
 
-  const jobs = await getCompanyJobs(companyId);
+  const jobs = await getCompanyJobs(company._id);
 
   return (
     <div className="w-full space-y-6 p-4 md:p-6">
