@@ -1,7 +1,10 @@
+import { getJobById } from '@/lib/api/jobs';
 import { getUserSession } from '@/lib/core/session';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import React from 'react';
+import JobApply from './JobApply';
+
 
 const ApplyJobs = async({params}) => {
 
@@ -29,10 +32,15 @@ const ApplyJobs = async({params}) => {
         )
     }
 
+
+    const job = await getJobById(id)
+    console.log("job data" ,job)
+
     return (
         <div>
 
             <h2>Apply for this job</h2>
+            <JobApply job={job} applicant={user}></JobApply>
             
         </div>
     );
