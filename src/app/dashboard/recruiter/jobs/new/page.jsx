@@ -72,7 +72,7 @@ const handleSubmit = async(e) => {
   if(res.insertedId){
     toast.success("job posted successfully")
     e.target.reset()
-    redirect('/dashboard/recruiter')
+    redirect('/dashboard/recruiter/jobs')
   }
 
 

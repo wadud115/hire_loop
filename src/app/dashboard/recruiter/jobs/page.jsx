@@ -146,7 +146,7 @@ const RecruiterJobs = async () => {
             <h3 className="text-lg font-semibold">No Jobs Found</h3>
 
             <p className="mt-1 text-sm text-default-500">
-              You haven't posted any jobs yet.
+              You havent posted any jobs yet.
             </p>
           </div>
         )}
