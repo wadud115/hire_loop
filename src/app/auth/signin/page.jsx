@@ -3,13 +3,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button, Input, Label, TextField } from "@heroui/react";
 import { Eye, EyeOff, Mail, LockKeyhole } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
 export default function SignInPage() {
   const router = useRouter();
+
+
+  const searchParams = useSearchParams()
+  const redirectTo = searchParams.get("redirect") || '/'
 
   const [formData, setFormData] = useState({
     email: "",
@@ -49,7 +53,7 @@ export default function SignInPage() {
       const { error: authError } = await authClient.signIn.email({
         email: email.trim(),
         password,
-        callbackURL:"/"
+      
       });
 
       if (authError) {
@@ -61,7 +65,7 @@ export default function SignInPage() {
 
       setSuccess("Signed in successfully!");
 
-      router.push("/");
+      router.push(redirectTo);
       router.refresh();
     } catch (err) {
       setError(
@@ -193,7 +197,7 @@ export default function SignInPage() {
         <p className="mt-6 text-center text-sm text-zinc-500">
           Dont have an account?{" "}
           <Link
-            href="/auth/signup"
+            href={`/auth/signup?redirect=${redirectTo}`}
             className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
           >
             Create an account

@@ -2,13 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button, Input, Label, TextField } from "@heroui/react";
 import { Eye, EyeOff, UserRound, Mail, LockKeyhole } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import {Description,  Radio, RadioGroup} from "@heroui/react";
 
 export default function SignUpPage() {
+
+  const searchParams = useSearchParams();
+
+  const redirectTo = searchParams.get("redirect") || "/"
   const router = useRouter();
 
   const [formData, setFormData] = useState({
@@ -63,7 +67,7 @@ export default function SignUpPage() {
         email: email.trim(),
         password,
         role,
-        callbackURL : "/auth/signin"
+       
       });
 
       if (authError) {
@@ -72,6 +76,9 @@ export default function SignUpPage() {
       }
 
       setSuccess("Account created successfully!");
+
+      router.push(redirectTo)
+      router.refresh()
 
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
@@ -269,7 +276,7 @@ export default function SignUpPage() {
         <p className="mt-6 text-center text-sm text-zinc-500">
           Already have an account?{" "}
           <Link
-            href="/auth/signin"
+            href={`/auth/signin?redirect=${redirectTo}`}
             className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
           >
             Sign in
