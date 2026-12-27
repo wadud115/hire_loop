@@ -48,18 +48,12 @@ const Navbar = () => {
             </Link>
 
             <Link
-              href="/pricing"
+              href="/plans"
               className="text-sm text-gray-300 transition-colors hover:text-white"
             >
               Pricing
             </Link>
 
-            <Link
-              href="/pricing"
-              className="text-sm text-gray-300 transition-colors hover:text-white"
-            >
-              Pricing
-            </Link>
 
             <div className="h-5 w-px bg-gray-600" />
 

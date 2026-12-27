@@ -115,7 +115,7 @@ const ApplyJobs = async ({ params }) => {
           </div>
 
           <Link
-            href="/plan"
+            href="/plans"
             className="shrink-0 rounded-lg bg-blue-600 px-5 py-2.5 text-center text-sm font-semibold transition hover:bg-blue-500"
           >
             Explore Plans →
@@ -145,7 +145,7 @@ const ApplyJobs = async ({ params }) => {
               continue applying for more opportunities.
             </p>
             <Link
-              href="/plan"
+              href="/plans"
               className="mt-6 inline-block rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold hover:bg-blue-500"
             >
               Upgrade Your Plan →
