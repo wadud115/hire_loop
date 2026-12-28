@@ -139,7 +139,7 @@ const CompanyProfile = ({ recruiter , recruiterCompany}) => {
     const newCompanyData = {
     ...form,
     logo: imageUrl,
-    status: company?.status || "pending",
+    status: company && company.status ? company.status : "pending",
     recruiterId: recruiter?.id,
     recruiterName: recruiter?.name,
     recruiterEmail: recruiter?.email,
@@ -155,6 +155,9 @@ const payload = await createCompany(newCompanyData);
 
   
       if (payload.insertedId) {
+
+        const savedCompany = {...company, _id : payload.insertedId}
+        setCompany(savedCompany)
         toast.success("company profile created successfully");
       }
     } catch (err) {

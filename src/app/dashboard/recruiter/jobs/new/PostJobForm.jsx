@@ -108,7 +108,11 @@ const handleSubmit = async(e) => {
         </div>
 
         {/* Form */}
-        <Form
+
+        {company.status !== "approved" && <div>Please wait to get approval</div>}
+
+
+       { company.status === "approved" && <Form
           onSubmit={handleSubmit}
           className="space-y-6 rounded-2xl border border-white/10 bg-[#11141c] p-5 sm:p-8"
         >
@@ -385,7 +389,7 @@ const handleSubmit = async(e) => {
           </div>
 
          
-        </Form>
+        </Form>}
       </div>
     </div>
   );
