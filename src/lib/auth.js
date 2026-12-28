@@ -24,6 +24,10 @@ export const auth = betterAuth({
         defaultValue: "seeker",
         input: true,
       },
+
+      plan :{
+        defaultValue: "seeker_free"
+      }
     },
   },
 });

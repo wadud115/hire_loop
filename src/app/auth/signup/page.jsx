@@ -15,12 +15,15 @@ export default function SignUpPage() {
   const redirectTo = searchParams.get("redirect") || "/"
   const router = useRouter();
 
+
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
     role: "seeker",
+    
   
   });
 
@@ -37,12 +40,20 @@ export default function SignUpPage() {
     setSuccess("");
   };
 
+
+
+  
+   
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setSuccess("");
 
+     
+
     const { name, email, password, confirmPassword , role} = formData;
+
+    const plan = role === "seeker" ? "seeker_free" : "recruiter_free"
 
     if (!name.trim() || !email.trim() || !password || !confirmPassword) {
       setError("Please fill in all fields.");
@@ -67,6 +78,7 @@ export default function SignUpPage() {
         email: email.trim(),
         password,
         role,
+        plan
        
       });
 

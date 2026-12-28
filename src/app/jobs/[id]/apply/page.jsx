@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import React from 'react';
 import JobApply from './JobApply';
 import { getApplicationsByApplicant } from '@/lib/api/applications';
+import { getPlanById } from '@/lib/api/plans';
 
 const ApplyJobs = async ({ params }) => {
   const user = await getUserSession();
@@ -41,10 +42,9 @@ const ApplyJobs = async ({ params }) => {
   const applications = await getApplicationsByApplicant(user.id);
   const job = await getJobById(id);
 
-  const plan = {
-    name: 'Free',
-    maxApplicationPerMonth: 3,
-  };
+  const plan = await getPlanById(user?.plan || "seeker_free") 
+
+
 
   const used = applications.length;
   const limit = plan.maxApplicationPerMonth;

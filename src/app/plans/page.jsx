@@ -235,6 +235,7 @@ export default function PricingPage() {
 
             <form action="/api/checkout_sessions" method="POST">
   <input type="hidden" name="role" value={role} />
+  <input type="hidden" name="plan_id" value={plan.id} />
   <input type="hidden" name="plan" value={plan.name.toLowerCase()} />
 
   <button
