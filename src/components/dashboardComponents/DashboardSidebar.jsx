@@ -5,8 +5,22 @@ import {Button, Drawer} from "@heroui/react";
 import {LayoutSideContentLeft} from '@gravity-ui/icons';
 import Link from "next/link";
 
-export function Dashboard() {
-  const navItems = [
+
+import {
+ 
+  Bookmark,
+  FileText,
+  Wallet,
+  
+} from "@gravity-ui/icons";
+import { map } from "better-auth";
+import { getUserSession } from "@/lib/core/session";
+
+export async function Dashboard() {
+
+
+  const user = await getUserSession()
+  const recruiterNavLinks = [
     {icon: House, href: '/dashboard/recruiter', label: "Home"},
     {icon: Briefcase, href: "/dashboard/recruiter/jobs", label: "Jobs"},
     {icon: PlusShape, href: "/dashboard/recruiter/jobs/new", label: "Create Job"},
@@ -16,6 +30,48 @@ export function Dashboard() {
     
     {icon: Gear,href: '/dashboard/recruiter', label: "Settings"},
   ];
+
+
+  const seekerNavLinks = [
+  {
+    icon:  House,
+    href: "/dashboard/seeker",
+    label: "Dashboard",
+  },
+  {
+    icon: Magnifier,
+    href: "/dashboard/seeker/jobs",
+    label: "Jobs",
+  },
+  {
+    icon: Bookmark,
+    href: "/dashboard/seeker/saved-jobs",
+    label: "Saved Jobs",
+  },
+  {
+    icon: FileText,
+    href: "/dashboard/seeker/applications",
+    label: "Applications",
+  },
+  {
+    icon: Wallet,
+    href: "/dashboard/seeker/billing",
+    label: "Billing",
+  },
+  {
+    icon: Gear,
+    href: "/dashboard/seeker/settings",
+    label: "Settings",
+  },
+];
+
+const mapNavLinks = {
+  seeker : seekerNavLinks,
+  recruiter : recruiterNavLinks
+}
+
+
+const navItems = mapNavLinks[user.role || "seeker"]
 
 
 const navContent = <nav className="flex flex-col gap-1">
