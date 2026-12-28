@@ -28,6 +28,7 @@ const Navbar = () => {
 const dashBoardLinks = {
   seeker: "/dashboard/seeker",
   recruiter: "/dashboard/recruiter",
+  admin : "/dashboard/admin"
 };
 
 const dashboardLink = dashBoardLinks[user?.role || "seeker"];

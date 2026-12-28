@@ -2,9 +2,13 @@
 import { getApplicationsByApplicant } from '@/lib/api/applications';
 import { getUserSession } from '@/lib/core/session';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
 const ApplicationsPage = async () => {
   const user = await getUserSession();
+  if(!user){
+    redirect('/auth/signin')
+  }
   const applications = await getApplicationsByApplicant(user.id);
 
   const statusStyle = {
@@ -38,7 +42,7 @@ const ApplicationsPage = async () => {
         <div className="rounded-xl border border-dashed p-10 text-center dark:border-gray-700">
           <h2 className="text-lg font-semibold">No Applications Yet</h2>
           <p className="mt-2 text-sm text-gray-500">
-            You haven't applied for any jobs yet.
+            You have not applied for any jobs yet.
           </p>
           <Link
             href="/dashboard/seeker/jobs"

@@ -1,6 +1,6 @@
 
 
-import { Bell, Briefcase, Envelope, Factory, Gear, House, Magnifier, Person, PlusShape} from "@gravity-ui/icons";
+import { Bell, Briefcase, Envelope, Factory, Gear, House, Magnifier, Person, Persons, PlusShape} from "@gravity-ui/icons";
 import {Button, Drawer} from "@heroui/react";
 import {LayoutSideContentLeft} from '@gravity-ui/icons';
 import Link from "next/link";
@@ -15,6 +15,8 @@ import {
 } from "@gravity-ui/icons";
 import { map } from "better-auth";
 import { getUserSession } from "@/lib/core/session";
+import { redirect } from "next/navigation";
+import { BuildingComplexPlusIcon, FactoryIcon, SquaresExclude } from "lucide-react";
 
 export async function Dashboard() {
 
@@ -65,9 +67,49 @@ export async function Dashboard() {
   },
 ];
 
+
+
+const adminNavLinks = [
+  {
+    icon: SquaresExclude,
+    href: "/dashboard/admin",
+    label: "Dashboard",
+  },
+  {
+    icon: Persons,
+    href: "/dashboard/admin/users",
+    label: "Users",
+  },
+  {
+    icon: FactoryIcon,
+    href: "/dashboard/admin/companies",
+    label: "Companies",
+  },
+  {
+    icon: Briefcase,
+    href: "/dashboard/admin/jobs",
+    label: "Jobs",
+  },
+  {
+    icon: Wallet,
+    href: "/dashboard/admin/payments",
+    label: "Payments",
+  },
+  {
+    icon: Gear,
+    href: "/dashboard/admin/settings",
+    label: "Settings",
+  },
+];
+
 const mapNavLinks = {
   seeker : seekerNavLinks,
-  recruiter : recruiterNavLinks
+  recruiter : recruiterNavLinks,
+  admin : adminNavLinks
+}
+
+if (!user) {
+    redirect("/auth/signin");
 }
 
 

@@ -37,7 +37,7 @@ export default function UnauthorizedPage() {
         </h1>
 
         <p className="mt-4 text-sm leading-6 text-gray-400">
-          You don't have permission to access this page.
+          You do not have permission to access this page.
           Please contact your administrator or switch to an
           authorized account.
         </p>
