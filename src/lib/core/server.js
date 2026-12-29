@@ -1,6 +1,7 @@
 import { base } from "motion/react-client";
 import { getUserToken } from "./session";
 import { authorizationCodeRequest } from "better-auth";
+import { redirect } from "next/navigation";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -28,7 +29,8 @@ export const protectedFetch = async(path)=>{
 
   })
   
-  return res.json()
+  
+  return handleStatusCode(res);
 }
 
 
@@ -42,5 +44,25 @@ export const ServerMutation = async (path, data , method = "POST") => {
     body: JSON.stringify(data),
   });
 
-  return res.json();
+
+  // console.log("res Status", res.status)
+
+ 
+
+  return handleStatusCode(res);
 };
+
+
+const handleStatusCode = res =>{
+
+   if(res.status === 401){
+    redirect("/unauthorized")
+  }
+
+  if(res.status == 403) {
+    redirect("/forbidden")
+  }
+
+  return res.json()
+
+}
